@@ -518,29 +518,257 @@ a:focus-visible {
   .shornaya-page .sign { min-height: 2.5em; }
 }
 
+/* Visually hidden helper for screen readers (from Variant B markup) */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Variant B subpages (index01, index02) — clean poster layout */
+.vb-page {
+  font-size: clamp(1rem, min(1.8vw, 2.45svh), 1.75rem);
+}
+
+.vb-page .logo { width: 68%; }
+
+.vb-page .caption {
+  font-size: 1.12em;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+  margin-top: 0.55em;
+  margin-bottom: 0.2em;
+}
+
+.vb-page .caption::before,
+.vb-page .caption::after { max-width: 2.4em; }
+
+.vb-page .phone {
+  font-size: 1.12em;
+  margin: 0.3em auto 0.2em;
+  min-height: 42px;
+}
+
+.vb-page p {
+  font-size: 0.85rem;
+  line-height: 1.38;
+  margin: 0.35em auto 0.8em;
+  max-width: 31em;
+}
+
+.vb-page .detail-actions {
+  display: grid;
+  gap: 0.55em;
+}
+
+.vb-page .sign { min-height: 2.8em; }
+
+.vb-page .review .sign-icon {
+  position: absolute;
+  left: 1.08em;
+  width: 1.1em;
+  height: 1.1em;
+  color: #fff8ea;
+}
+
+.vb-page .review > span:not(.sr-only) {
+  font-size: 0.92em;
+  letter-spacing: 0.04em;
+}
+
+.vb-page footer { margin-top: 1.9em; }
+
+/* Variant B index03 structure + Variant A fonts and schedule frame */
+.vb-booking {
+  font-size: clamp(1rem, min(1.85vw, 2.45svh), 1.8rem);
+}
+
+.vb-booking .logo { width: 62%; }
+
+.vb-booking .caption {
+  font-size: 1.08em;
+  margin-top: 0.45em;
+  margin-bottom: 0.1em;
+}
+
+.vb-booking .phones {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  margin-top: 0.2em;
+}
+
+.vb-booking .phones .phone {
+  margin: 0 auto;
+  min-height: max(36px, 1.5em);
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.vb-booking p {
+  font-size: 0.84rem;
+  margin: 0.2em auto 0.65em;
+}
+
+.vb-booking .hours {
+  margin: 0 auto 0.8em;
+  padding: 0.55em 1.05em 0.45em;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.32em;
+  background: #fcf3decc url("data:image/png;base64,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");
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 0 3px #fcf3decc, inset 0 0 0 4px #23242155, 0 0.16em 0 #23242122;
+}
+
+.vb-booking .hours-title {
+  margin: 0 0 0.35em;
+  padding-bottom: 0.35em;
+  border-bottom: 1.5px solid var(--red);
+  color: var(--ink);
+  font-family: Oswald, "Arial Narrow", sans-serif;
+  font-size: 0.96em;
+  font-weight: 620;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  text-transform: uppercase;
+}
+
+.vb-booking .hours-list {
+  margin: 0;
+  font-family: Oswald, "Arial Narrow", sans-serif;
+  font-size: 0.9em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.vb-booking .hours-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0.26em 0;
+}
+
+.vb-booking .hours-row dt,
+.vb-booking .hours-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.vb-booking .hours-row dd {
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vb-booking .hours-row--off dd { color: var(--red); }
+
+@media (min-width: 541px) and (max-aspect-ratio: 6/5) {
+  .vb-page .logo { width: 64%; }
+  .vb-booking .logo { width: 58%; }
+}
+
+@media (max-aspect-ratio: 3/5), (max-width: 540px) and (max-aspect-ratio: 3/4) {
+  .vb-page {
+    font-size: clamp(0.95rem, min(4.6vw, 2.35svh), 1.4rem);
+    margin-bottom: 3svh;
+  }
+  .vb-page .logo { width: min(56%, 10em, 23svh); }
+  .vb-page .caption { font-size: 1.08em; margin-top: 0.45em; }
+  .vb-page .phone { font-size: 1.16em; margin-block: 0.2em 0.15em; }
+  .vb-page p { font-size: 0.8rem; line-height: 1.32; margin: 0.25em auto 0.6em; max-width: 28em; }
+  .vb-page .detail-actions { gap: 0.45em; }
+  .vb-page .sign { min-height: 2.7em; }
+  .vb-page footer { margin-top: 1.4em; }
+
+  .vb-booking { font-size: clamp(0.95rem, min(4.6vw, 2.3svh), 1.35rem); }
+  .vb-booking .logo { width: min(52%, 9em, 21svh); }
+  .vb-booking .caption { font-size: 1.05em; margin-top: 0.4em; }
+  .vb-booking .phones .phone { font-size: 1.08em; min-height: 32px; }
+  .vb-booking p { font-size: 0.78rem; margin-bottom: 0.5em; }
+  .vb-booking .hours { margin-bottom: 0.65em; padding-block: 0.45em 0.32em; }
+  .vb-booking .hours-title { font-size: 0.9em; }
+  .vb-booking .hours-list { font-size: 0.88em; }
+}
+
+@media (max-height: 620px) {
+  .vb-page .logo { width: min(54%, 20svh); }
+  .vb-booking .logo { width: min(48%, 19svh); }
+  .vb-page footer, .vb-booking footer { display: none; }
+  .vb-page p { margin-block: 0.25em 0.5em; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .vb-page { font-size: 0.86rem; margin-bottom: 0; }
+  .vb-page .logo { width: 18svh; }
+  .vb-page .caption { font-size: 1em; margin-top: 0.25em; }
+  .vb-page .phone { font-size: 1em; min-height: 32px; }
+  .vb-page p { font-size: 0.8rem; line-height: 1.25; margin: 0.15em auto 0.4em; }
+  .vb-page .detail-actions { gap: 0.35em; }
+  .vb-page .sign { min-height: 2.3em; }
+}
+
     </style>
   </head>
   <body>
-<main class="poster detail shornaya-page">
+<main class="poster detail vb-page">
       <a class="brand" href="index.html" aria-label="Автомастерская CUBA, на главную">
         <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzk3IDg0OCIgd2lkdGg9IjEzOTciIGhlaWdodD0iODQ4IiBmaWxsPSIjMjUyYjI5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogIDx0aXRsZT5DVUJBPC90aXRsZT4KICA8cGF0aCBkPSJNMCA2NzZRMSA2MjYgMTYgNTg2UTQxIDUzNyA4NSA1MDlRMTQwIDQ4MyAxODIgNDgyUTIzOSA0ODIgMjc1IDQ5NVEyODIgNDk2IDI4MCA0ODRMMzY0IDQ4MVEzNjcgNDY2IDM3NyA0NTVRMzg3IDQ0NiA0MDcgNDM4TDQyMSA0MzFDNDI0IDQwNCA0MzQgMzk4IDQ1NCAzOTJRNDQyIDM3MyA0NDggMzQwQzQzMiAzMTYgNDI3IDI4OSA0NTIgMjcwUTQ1NSAyNjYgNDUxIDI2MFE0NDIgMjU5IDQzOCAyNDVRNDMyIDIyNyA0NDggMjEwQzQ2MSAxOTYgNDc2IDE4NCA0OTMgMTc5TDQ4OCAxNTRRNDkwIDExOCA1MDkgODRRNTI3IDQ0IDU3OSAxOVE2MDYgNyA2NDQgMEw2NzYgMiA3MTIgOFE3NjYgMjUgNzk5IDQ3UTgzMSA2OCA4MzkgOTlMODUzIDExOFE4NzQgMTU4IDg2NyAyMDVRODkwIDIzMCA4OTAgMjY1UTg5MiAzMDEgODc2IDM0NUw4NTcgMzk5IDg0OSA0MTZRODkzIDQyNiA5MDEgNDYyTDkxMCA0OTAgMTAzNCA0ODYgMTA0NSA0NjAgMTIxOSA0NTYgMTM5NyA4NDUgMTM5NiA4NDggMTE5MCA4NDUgMTE3MyA4MDIgMTEwMSA4MDAgMTA4OCA4NDQgODkyIDg0MiA4OTggODI1UTg2NyA4NDEgODA1IDg0Mkw2MDQgODQxIDYwNSA4MTUgNTY1IDgxNFE1MjAgODQ0IDQ0NSA4NDhMNDA4IDg0NVEzMzQgODMzIDMwNCA3ODlMMzA0IDgxOFEyNDQgODQ3IDE4MiA4NDdDNjMgODQ4IDAgNzY5IDAgNjc2WiIvPgoKICA8ZyBmaWxsPSIjZmRmZGZkIj4KICAgIDxwYXRoIGQ9Ik00NTEgMjI2QzQ2MCAyMTQgNDcxIDIwNSA0ODkgMTk4QzUwNSAxOTIgNTExIDE4OSA1MTYgMTc1QzUwOCAxNTMgNTA0IDEzOCA1MTIgMTE3UTUyOCA3NCA1NDUgNTdRNTYzIDM5IDU5MCAzMUw1OTAgNDEgNTkyIDMxUTY0NyAxMyA2OTYgMjZDNzMxIDM1IDc3NyA1MSA3OTkgNzJRODE0IDg1IDgxNiAxMDRDODM1IDEyMCA4NDggMTQ2IDg0NSAxODNRODQ0IDE5MSA4MzYgMjA4Qzg1OSAyMjAgODY5IDIzOCA4NjkgMjY2UTg2OSAzMDcgODM0IDM4MkM4MjIgNDEyIDgwMyA0MDQgNzkyIDQxMkM3ODYgNDE2IDc5MSA0MjUgNzk3IDQ0OEM4NTUgNDQ3IDg3NSA0NDAgODgyIDQ3N0w4MTMgNDc4UTgwMyA1MDAgNzgxIDQ5NFE3ODIgNDc3IDc3NCA0NzBMNzcyIDQ2MEw3NjcgNDQ5UTc3MiA0NTIgNzc3IDQ0OUM3ODYgNDUyIDc5NyA0NDggNzg4IDQ0M1E3NzUgNDMxIDc3NSA0MjFMNzc1IDQwN1E3NzAgNDAxIDc3NyA0MDBRNzk0IDM5NCA3ODkgMzgzTDc5OSAzODAgNzk3IDM4NiA4MDIgMzg1UTgwNiAzNzUgODA3IDM4NUw4MDAgMzkxIDgwMiAzOTdDODE4IDM5NCA4MjMgMzgyIDgyMyAzNjZRODMwIDM2NSA4MzEgMzUyQzgyNSAzNDcgODMxIDMzNiA4MzMgMzI4Qzg1MyAyOTYgODQ0IDI3OSA4NDMgMjU0TDg0NCAyNTJRODUzIDI1OSA4NDggMjUwUTg0MyAyNDIgODUyIDI0Nkw4NTggMjQ3IDg1MiAyNDJRODQ3IDIzNyA4NTggMjQwQzg1MyAyMzIgODQxIDIzNSA4MzggMjI1UTgyOSAyMjcgODI1IDIxNEw4MjAgMjEwUTgxOCAyMDIgODI1IDIwNUw4MzAgMjA2IDgyNCAyMDBRODI0IDE5NyA4MzEgMTk0TDgzMyAxOTQgODMwIDE4OUM4NDAgMTY1IDgyNyAxNTQgODI2IDEzNVE4MjUgMTI4IDgwOSAxMTNDODAzIDEwNyA4MDggOTggNzkwIDg1UTc3MCA2NiA3MzMgNTlDNzAxIDUyIDcxMCA0MSA2ODkgNDJDNjcyIDQ0IDY2NSAzNCA2NDYgMzdDNjE5IDQwIDYxMSAzOSA1ODEgNTNDNTY2IDU5IDU2NiA2OCA1NTIgNzRDNTQxIDc4IDU0MiA5MCA1MzMgMTAwQzUyNSAxMTIgNTMzIDExOSA1MjYgMTI4QzUxNyAxNDIgNTI0IDE1NCA1MzEgMTcyQzUyMCAxNzYgNTI2IDIwMSA0OTMgMjExUTQ3NyAyMjIgNDcwIDIxOEw0NjIgMjI2IDQ3NyAyMjQgNDc4IDIzMCA0ODQgMjI2UTQ4OCAyMjggNDg4IDIzNUw0OTMgMjQxIDQ5MiAyNDQgNDg5IDI0MyA0ODcgMjQ2IDQ4MyAyNDMgNDgzIDI0MCA0NzkgMjM0QzQ3MyAyMzkgNDg0IDI1MiA0ODggMjU1TDQ4OSAyNjEgNDg3IDI2NCA0ODggMjc5UTQ5MCAyOTMgNDc2IDMwNFE0NjIgMzA2IDQ2MiAyOTFRNDU1IDI5MiA0NjAgMzAzUTQ3MiAzMjAgNDk3IDMwNUM1MDQgMzEwIDUxMSAzMTggNTA3IDMyMlE1MDAgMzI2IDUwMCAzMzNDNDk1IDMzNSA0NzkgMzI2IDQ4NiAzMTdMNDg2IDMxMkM0NzAgMzIxIDQ3MiAzMzkgNDkyIDM1MUw0ODcgMzUyIDQ4MiAzNDkgNDc5IDM1MiA0NzIgMzQzUTQ3MiAzNTAgNDc4IDM1NlE0NzkgMzY5IDQ5MSAzNjlMNTA0IDM3MFE0OTggMzgxIDQ5OCAzODdDNTAxIDM5MSA1MTAgMzc4IDUxMiAzNzBMNTE0IDM3MSA1MDcgMzg2UTUyMCAzODYgNTIyIDM4MUw1MjcgMzk3QzUyMCA0MTMgNTI5IDQyMyA1MzkgNDI3TDU0NyA0MzUgNTUyIDQzNlE1NjMgNDQzIDU3MyA0NDBRNTg1IDQ0MSA1ODQgNDM2UTU4MiA0MjYgNTkxIDQyOEw2MDYgNDI4IDYxMSA0MjYgNjI0IDQyOCA2MzQgNDM0IDYzOSA0MjggNjQ4IDQyNlE2MzkgNDA1IDYyNiAzOTlDNjE5IDM5NCA1OTYgMzk5IDU5MiAzOTJMNTg3IDM3NiA1ODEgMzY2UTU3MiAzNDUgNTgzIDMzM0w1OTcgMzQzQzU4MSAzNTEgNTgxIDM1NyA1ODggMzY3TDU5NiAzODBRNjAzIDM4OSA2MjMgMzk0QzYzOSAzOTggNjM5IDQwMyA2NDYgNDE0UTY1MSA0MjYgNjYwIDQyNUw2NjMgNDMyIDY2NyA0MzUgNjY2IDQyOSA2NzEgNDMyIDY3NSA0MjkgNjc1IDQzNCA2NjkgNDMzUTY3MCA0NDYgNjc2IDQ0OEw2NjcgNDQ0UTY2NSA0NDggNjc1IDQ1N0w2NzQgNDY2IDY3OSA0NzMgNjgzIDQ3MSA2OTAgNDc1IDY5NSA0NzEgNzAwIDQ3MyA2OTMgNDc3IDY4NyA0NzcgNjgzIDQ4MiA2NzUgNDgyUTY2NCA0NzYgNjU4IDQ2NVE2NTYgNDYyIDY0NiA0NjFMNjM4IDQ1NyA2MTcgNDU0QzYwNiA0NTUgNTkyIDQ1NyA2MDAgNDY4TDU5MiA0NzMgNTk2IDQ4MiA2MDEgNDgyIDYwMSA0ODUgNTcwIDQ4NlE1NjggNDc4IDU0OSA0NjlRNTQ1IDQ3MCA1NTYgNDg2TDUxMSA0ODhRNTAxIDQ4MSA1MDEgNDY5TDQ5NiA0NjAgNDk1IDQ1MyA0ODUgNDQ2IDQ4MyA0NTEgNDYyIDQ0NiA0NTcgNDUyUTQ0NyA0NDYgNDQ2IDQ1NVE0NTQgNDU2IDQ1NCA0NjJMNDY3IDQ3MSA0ODMgNDgyIDQ4MiA0ODQgNDc3IDQ4MSA0NzYgNDg2UTQ2MSA0NzggNDYxIDQ4Nkw0NjUgNDg5QzQyOCA0ODggMzc5IDQ5MiAzNzMgNDgxQzM3NSA0NzIgNDA4IDQ1NyA0MzkgNDU2QzQ0MiA0NDkgNDMyIDQzMiA0MzQgNDIzTDQ4NSA0MDggNDkzIDM3NFE0NDIgMzgzIDQ3MiAzMTVDNDQ3IDMxNSA0MzkgMjg2IDQ2OCAyODNRNDc2IDI2OCA0NjkgMjMxUTQ1MiAyMzEgNDUxIDIyNlpNNDQ3IDQyNkw0NTAgNDI4IDQ2NyA0MjcgNDc5IDQyMSA0NzcgNDI3UTQ5NCA0MjQgNDk1IDQxOEw0OTcgNDEwIDQ4OSA0MTIgNDcxIDQxOFE0NjIgNDIzIDQ0NyA0MjZaIi8+CiAgICA8cGF0aCBkPSJNNTMwIDE3NEM1NDcgMTU4IDU1NiAxNDUgNTgwIDEzNEM2MDUgMTIwIDYyNSAxMTkgNjU3IDEyMlE3MDAgMTI0IDcyNSAxMzZDNzQ4IDE0NCA3NTMgMTQ2IDc1NiAxNjRMNzU5IDE4MlE3NDkgMTg2IDc0NyAxNzRMNzI2IDE2NCA2OTYgMTY4UTY2OSAxNjkgNjY1IDE4MlE2NjYgMjAwIDY2MSAyMDVMNjYwIDIxNyA2NjMgMjE4IDY2NiAyMTNRNjc2IDIxNSA2NzUgMjA3TDY3NCAyMDBRNjc0IDE5NSA2ODAgMTk3TDY5MSAxOTVDNjk5IDE5OSA3MDYgMjA2IDcxMiAxOTRMNzE1IDE5OSA3MTMgMjA1IDcyMCAyMDUgNzI1IDIxMSA3MzcgMjEwIDc0NCAyMTMgNzQ3IDIxMCA3NTUgMjEzIDc1MyAyMzIgNzQ2IDIzOFE3NDQgMjQ5IDczOCAyNDhMNzMzIDI1NSA3MjkgMjY1UTczNSAyNzUgNzI4IDI3NUw3MjggMjgwUTcyMiAyODIgNzE2IDI5Mkw3MDkgMjkxIDcwNiAyODYgNjc2IDI3NSA2NjggMjY2IDY2MyAyNjYgNjYwIDI4MFE2NjcgMjg2IDY2MyAyODlDNjUzIDI4OCA2NTAgMjk0IDYzOSAyOTNMNjI1IDI5OFE2MDUgMzAyIDYxMiAzMDdRNjE2IDMwOSA2MjMgMzA1UTYzNiAzMDAgNjY3IDMwMkw2NzIgMzA2UTY4NCAzMDggNjk0IDMwMlE2OTkgMzE3IDY4NiAzMTBMNjc5IDMwOUM2NjggMzA5IDY2NyAzMTUgNjUzIDMxNUM2MzkgMzE2IDYyNCAzMTggNjMyIDMyNEM2NDEgMzMwIDY1MiAzMjYgNjY1IDMyOEw2NzQgMzI4IDY4MyAzMzIgNjg5IDMzMSA2OTEgMzM0IDY5MSAzNDkgNjgzIDM0OSA2NzcgMzU2IDY2OSAzNTcgNjYyIDM2MiA2NjEgMzU3IDY1MiAzNjUgNjM5IDM2NSA2MzIgMzY0IDYyNyAzNjEgNjE5IDM2MiA2MTUgMzU4IDYxMiAzNTkgNjA3IDM1M1E1OTkgMzUxIDYwMCAzNDNMNTk3IDM0MiA1ODMgMzM5IDU4NSAzMzMgNTc0IDMyMSA1NzIgMzEzIDU2OSAzMTEgNTY5IDMxNyA1NjQgMzE1IDU2MiAyOTUgNTYzIDI5MCA1NTkgMjgzUTU2MSAyNzkgNTU1IDI2MUw1NTMgMjQ3QzU0NCAyMjEgNTYzIDIwOCA1NjEgMTcxUTU1NCAxNjEgNTQ2IDE2OUw1MzkgMTc0IDUzNyAxNzBaIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik01NjggMTkxQzU2NSAxNzkgNTY4IDE3NyA1ODAgMTczTDU5OCAxNzQgNjE0IDE3MyA2MjUgMTc0QzYzNSAxNzQgNjM4IDE4MCA2MzggMTkzQzYyNyAxOTggNjI2IDIwMiA2MTcgMTk3UTYxMiAxOTQgNjEwIDE5OFE2MDQgMjA5IDU5MiAyMDJMNTg3IDIwOVE1ODQgMjExIDU3MyAyMTFRNTY1IDIwNCA1ODYgMTkxTDU5MiAxODcgNTg2IDE4NSA1NzcgMTg3IDU3NiAxOTFaTTY3NyAyMzJRNjc2IDIzNiA2NzIgMjMzUTY3MyAyMjggNjc3IDIzMlpNNjI2IDI0OUM2MzAgMjM4IDY1MCAyNTYgNjU3IDI0NFE2NTkgMjQxIDY2NSAyNDRRNjg0IDI0MiA2ODEgMjU0UTY3OCAyNjcgNjY2IDI1Nkw2NTcgMjU0UTY1NSAyNjMgNjQxIDI1NFE2MjMgMjU5IDYyNiAyNDlaTTY4NSAyNDlRNjkyIDI1MiA2ODcgMjU4TDY4NCAyNTZaTTYxNCAyOTVDNjEzIDI4NyA2MjAgMjgyIDYxOSAyOTFRNjE4IDI5NyA2MTQgMjk1Wk01OTQgMzE5UTU5MiAzMDUgNjAzIDI5NEw2MTAgMjkyIDYwOCAyOTcgNjAxIDMwMiA2MDMgMzA2IDU5OCAzMjFaIi8+CgogIDxwYXRoIGZpbGw9IiNmYWY5ZjUiIGQ9Ik0yNzAgNTMwTDI2OSA1OTdDMTg1IDU2MSAxMjAgNjA2IDEyMCA2NzRDMTIwIDc0MyAxOTUgNzU5IDI2OSA3MjlMMjY4IDgwMEMyNDQgODExIDIxNSA4MTYgMTg0IDgxNkM5MCA4MTYgMzkgNzYwIDM5IDY3NUMzOSA1NzUgMTA1IDUxNiAxOTQgNTE2UTIzNyA1MTYgMjcwIDUzMFoiLz4KICA8cGF0aCBmaWxsPSIjZDcxYzNkIiBkPSJNMjY1IDUzM0wyNjQgNTkwQzE4NiA1NTkgMTE1IDU5OSAxMTUgNjczQzExNSA3NDIgMTgxIDc2OCAyNjMgNzM3TDI2MiA3OTZRMjI4IDgxMSAxODYgODExQzk2IDgxMSA0NCA3NjAgNDQgNjc1QzQ0IDU4MCAxMDggNTIxIDE5NCA1MjFRMjM4IDUyMSAyNjUgNTMzWiIvPgogIDxwYXRoIGZpbGw9IiNmZGYzZjYiIGQ9Ik0zMTMgNTExTDQxMSA1MDggNDA5IDY5NFE0MTAgNzMxIDQ1MCA3MzFRNDkzIDczMyA0OTMgNjg5TDQ5NSA1MDUgNTk4IDUwMyA1OTYgNjkzQzU5NiA3ODAgNTQxIDgyMiA0NTEgODI0QzM2NSA4MjUgMzA4IDc4MyAzMDkgNzAwWiIvPgogIDxwYXRoIGZpbGw9IiNkNjFjM2QiIHN0cm9rZT0iI2FkMjAzYSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMzIzIDUyMUw0MDIgNTE5IDQwMCA2OTRRNDAwIDc0MSA0NTAgNzQyUTUwMyA3NDIgNTAzIDY5MEw1MDYgNTE2IDU4OCA1MTQgNTg2IDY5MkM1ODYgNzcwIDUzOCA4MTIgNDUwIDgxNEMzNjkgODE0IDMxOCA3NzUgMzE5IDcwMFoiLz4KICA8cGF0aCBmaWxsPSIjZjdmMWY0IiBkPSJNNjQyIDUwMUw4MDYgNDk3Qzg4NCA0OTUgOTIzIDUyMyA5MjMgNTc2UTkyMyA2MzEgODc2IDY0NVE5MzggNjYyIDkzOCA3MjRDOTM4IDc4NSA4OTAgODE3IDgxMCA4MTdMNjQxIDgxN1pNNzQ4IDU3NUw3NDggNjIxIDc4OSA2MjFRODE2IDYyMSA4MTYgNTk5UTgxNiA1NzQgNzg5IDU3NFpNNzQ4IDY4N0w3NDggNzM4IDc5NCA3MzhRODI2IDczOCA4MjYgNzEyUTgyNiA2ODUgNzk0IDY4NloiLz4KICA8cGF0aCBmaWxsPSIjZDkxYzNlIiBzdHJva2U9IiNhZjIxM2IiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTY1MyA1MTJMODA1IDUwOFE5MTIgNTA1IDkxMiA1NzdDOTEzIDYzNSA4NjUgNjMzIDg0OSA2NDZRODQ3IDY0OCA4NTEgNjQ5Qzg2NSA2NTMgOTI3IDY1OCA5MjcgNzIzUTkyNiA4MDcgODA5IDgwNkw2NTIgODA1Wk03MzkgNTY4TDczOCA2MjhRNzM4IDYzMiA3NDMgNjMyTDc4OCA2MzJRODI4IDYzMSA4MjcgNTk4UTgyNyA1NjQgNzkxIDU2NEw3NDMgNTY1UTczOSA1NjUgNzM5IDU2OFpNNzM5IDY4MEw3MzkgNzQ1UTczOSA3NTAgNzQ0IDc1MEw3OTYgNzQ5UTgzOCA3NDggODM4IDcxMVE4MzggNjc1IDc5NiA2NzVMNzQzIDY3NlE3MzkgNjc2IDczOSA2ODBaIi8+CiAgPHBhdGggZmlsbD0iI2Y1ZmFmOCIgZD0iTTk0OCA4MTVMMTA3MyA0OTAgMTE5OCA0ODcgMTM0MiA4MjAgMTIxOSA4MTkgMTIwMiA3NzUgMTA3OSA3NzQgMTA2NCA4MTggOTQ4IDgxOFpNMTEwNCA2OTVMMTE3NCA2OTVDMTE1OCA2NTEgMTE0OCA2MzYgMTEzOCA1ODZMMTEzNiA1ODZRMTEzMSA2MzIgMTEwNCA2OTVaIi8+CiAgPHBhdGggZmlsbD0iI2Q3MWMzYyIgc3Ryb2tlPSIjYWUyMTNjIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTk2NCA4MDdMMTA4MSA1MDEgMTE5MSA0OTggMTMyNiA4MDkgMTIyOCA4MDggMTIxMiA3NjZRMTIxMSA3NjMgMTIwNyA3NjNMMTA3NyA3NjNRMTA3MyA3NjMgMTA3MSA3NjZMMTA1NyA4MDdaTTEwOTIgNzAxUTEwOTAgNzA2IDEwOTYgNzA2TDExODUgNzA2UTExOTIgNzA2IDExODkgNzAwTDExNTQgNTk4UTExMzYgNTMwIDExMjMgNTk5WiIvPgo8L3N2Zz4K" width="1397" height="848" alt="CUBA" />
       </a>
       <h1 class="caption">На Шорной</h1>
-      <a class="phone" href="tel:+79930039823" aria-label="Позвонить на Шорной: +7 (993) 003-98-23">
-        <svg class="phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M7.4 2H4.2A2.2 2.2 0 0 0 2 4.4C3 13.9 10.1 21 19.6 22a2.2 2.2 0 0 0 2.4-2.2v-3.2a2.2 2.2 0 0 0-1.9-2.2 15 15 0 0 1-3.3-.8 2.2 2.2 0 0 0-2.3.5l-1.4 1.4a16.6 16.6 0 0 1-4.6-4.6l1.4-1.4a2.2 2.2 0 0 0 .5-2.3 15 15 0 0 1-.8-3.3A2.2 2.2 0 0 0 7.4 2Z" />
+      <a
+        class="phone"
+        href="tel:+79930039823"
+        aria-label="Позвонить в CUBA: +7 (993) 003-98-23"
+        title="CUBA, Шорная, 14/1"
+      >
+        <svg
+          class="phone-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          aria-hidden="true"
+        >
+          <path
+            d="M7.4 2H4.2A2.2 2.2 0 0 0 2 4.4C3 13.9 10.1 21 19.6 22a2.2 2.2 0 0 0 2.4-2.2v-3.2a2.2 2.2 0 0 0-1.9-2.2 15 15 0 0 1-3.3-.8 2.2 2.2 0 0 0-2.3.5l-1.4 1.4a16.6 16.6 0 0 1-4.6-4.6l1.4-1.4a2.2 2.2 0 0 0 .5-2.3 15 15 0 0 1-.8-3.3A2.2 2.2 0 0 0 7.4 2Z"
+          />
         </svg>
-        <span>+7 (993) 003-98-23</span>
+        +7 (993) 003-98-23
       </a>
-      <div class="actions">
-        <a class="sign review" href="https://2gis.ru/novosibirsk/firm/70000001117156651/82.880211%2C55.044272/tab/reviews?m=82.88154%2C55.044279%2F18.84&amp;traffic" target="_blank" rel="noopener noreferrer">
-          <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <p>Профессиональная диагностика и ремонт автомобилей любой сложности. Наши мастера имеют многолетний опыт работы с иномарками и отечественными авто.</p>
+      <nav class="detail-actions" aria-label="Связаться и отзывы">
+        <a
+          class="sign review"
+          href="https://2gis.ru/novosibirsk/firm/70000001117156651/82.880211%2C55.044272/tab/reviews?m=82.88154%2C55.044279%2F18.84&traffic"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            class="sign-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z" />
           </svg>
           <span>Оставить отзыв в 2ГИС</span>
+          <span class="sr-only"> (Шорная, 14/1, откроется в новой вкладке)</span>
         </a>
         <a class="sign back" href="index.html">Вернуться на главную</a>
-      </div>
+      </nav>
       <footer>&copy; 2026 CUBA</footer>
     </main>
   </body>
